@@ -1,0 +1,17 @@
+{
+  "name": "string-calculator",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "main": "calculator.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
