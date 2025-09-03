@@ -18,7 +18,7 @@ function calc(...args) {
 
       const filteredA = a>1000? 0: a;
       const filteredB = b > 1000 ? 0: b;
-
+      
   
   switch (operator) {
     case "+":
@@ -28,6 +28,7 @@ function calc(...args) {
     case "*":
       return filteredA * filteredB;
     case "/":
+      if (filteredB === 0) throw new Error("Division by zero");
       return filteredA / filteredB;
   }
 }

@@ -60,4 +60,12 @@ describe("Calculator", () => {
       expect(calc("string")).toBeInstanceOf(Error);
     });
   });
+
+
+    // Test case: Division by zero
+  it('should throw an error when dividing by zero', () => {
+    expect(() => calc(6, '/', 0)).toThrow('Division by zero');
+  });
+  
+
 });
