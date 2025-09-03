@@ -59,7 +59,13 @@ describe("Calculator", () => {
       expect(calc(undefined)).toBeInstanceOf(Error);
       expect(calc("string")).toBeInstanceOf(Error);
     });
-  });
+
+    it("should return filtered single argument", () => {
+      expect(calc(1)).toBe(1);
+      expect(calc(1500, "+", 0)).toBe(0);
+      expect(calc(2000, "+", 2)).toBe(2);
+      expect(calc(500, "+", 600)).toBe(1100);
+    });
 
 
     // Test case: Division by zero
@@ -80,7 +86,9 @@ describe("Calculator", () => {
     expect(calc(2, '*', 3, '+', 4)).toBe(10);
   });
 
-  //Test case: handle an unknown amount of numbers
+});
+
+//Test case: handle an unknown amount of numbers
   it("should handle an unknown amount of numbers", () => {
     expect(calc(1, "+", 2, "+", 3,"-",9)).toBe(-3);
     expect(calc(10, "*", 2, "*", 3)).toBe(60);
@@ -92,6 +100,4 @@ describe("Calculator", () => {
     expect(calc(5, "+", 10, "*", 2)).toBe(25);
 
   });
-
-
 });
