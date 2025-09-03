@@ -66,6 +66,14 @@ describe("Calculator", () => {
   it('should throw an error when dividing by zero', () => {
     expect(() => calc(6, '/', 0)).toThrow('Division by zero');
   });
+
+  it("should return 0 for numbers greater than 1000", () => {
+    expect(calc(1001)).toBe(0);
+    expect(calc(1500, "+", 0)).toBe(0);
+    expect(calc(2000, "+", 2)).toBe(2);
+    expect(calc(500, "+", 600)).toBe(1100);
+  });
+
   
 
 });

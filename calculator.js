@@ -16,7 +16,7 @@ function calc(...args) {
          return new Error("Invalid argument type")
 
 
-      const filteredA = a>1000? 0: a;
+      const filteredA = a > 1000? 0: a;
       const filteredB = b > 1000 ? 0: b;
       
   
