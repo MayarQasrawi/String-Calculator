@@ -1,39 +1,63 @@
 // calculator.test.js
-const calc = require('./calculator');
+const calc = require("./calculator");
 
-describe('Calculator', () => {
+describe("Calculator", () => {
   // Test case: Addition
-  it('should return the correct sum of two numbers', () => {
-    expect(calc(2, '+', 3)).toBe(5);
+  it("should return the correct sum of two numbers", () => {
+    expect(calc(2, "+", 3)).toBe(5);
   });
 
   // Test case: Subtraction
-  it('should return the correct difference of two numbers', () => {
-    expect(calc(5, '-', 2)).toBe(3);
+  it("should return the correct difference of two numbers", () => {
+    expect(calc(5, "-", 2)).toBe(3);
   });
 
   // Test case: Multiplication
-  it('should return the correct product of two numbers', () => {
-    expect(calc(4, '*', 6)).toBe(24);
+  it("should return the correct product of two numbers", () => {
+    expect(calc(4, "*", 6)).toBe(24);
   });
 
   // Test case: Division
-  it('should return the correct quotient of two numbers', () => {
-    expect(calc(10, '/', 2)).toBe(5);
+  it("should return the correct quotient of two numbers", () => {
+    expect(calc(10, "/", 2)).toBe(5);
   });
 
-
   // Test case: Negative numbers
-  it('should handle negative numbers correctly', () => {
-    expect(calc(-8, '+', 5)).toBe(-3);
+  it("should handle negative numbers correctly", () => {
+    expect(calc(-8, "+", 5)).toBe(-3);
   });
 
   // Test case: Decimal numbers
-  it('should handle decimal numbers correctly', () => {
-    expect(calc(3.5, '*', 2)).toBe(7);
+  it("should handle decimal numbers correctly", () => {
+    expect(calc(3.5, "*", 2)).toBe(7);
   });
 
 
 
+  describe("Invalid inputs", () => {
 
+    it("should return an error for invalid operator", () => {
+      expect(calc(2, "%", 3)).toBeInstanceOf(Error);
+      expect(calc(2, "x", 3)).toBeInstanceOf(Error);
+      expect(calc(2, "add", 3)).toBeInstanceOf(Error);
+      expect(calc(2, "$", 3)).toBeInstanceOf(Error);
+    });
+
+    it("should return an error for non-numeric inputs", () => {
+      expect(calc("a", "+", 2)).toBeInstanceOf(Error);
+      expect(calc(2, "+", "b")).toBeInstanceOf(Error);
+      expect(calc("m", "*", "y")).toBeInstanceOf(Error);
+    });
+
+    it("should return error for no arguments", ()=>{
+      expect(calc()).toBeInstanceOf(Error);
+    })
+
+    it("should return error for single non-numeric argument", ()=>{
+       expect(calc([])).toBeInstanceOf(Error);
+      expect(calc(null)).toBeInstanceOf(Error);
+      expect(calc(undefined)).toBeInstanceOf(Error);
+      expect(calc("string")).toBeInstanceOf(Error);
+    });
+  });
 });
