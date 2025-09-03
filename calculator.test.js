@@ -2,102 +2,233 @@
 const calc = require("./calculator");
 
 describe("Calculator", () => {
-  // Test case: Addition
-  it("should return the correct sum of two numbers", () => {
-    expect(calc(2, "+", 3)).toBe(5);
+  describe("Basic arithmetic operations", () => {
+    it("should return the correct sum of two numbers", () => {
+      // Arrange
+      const a = 2;
+      const operator = "+";
+      const b = 3;
+      const expected = 5;
+
+      // Act
+      const result = calc(a, operator, b);
+
+      // Assert
+      expect(result).toBe(expected);
+    });
+
+    it("should return the correct difference of two numbers", () => {
+      // Arrange
+      const a = 5;
+      const operator = "-";
+      const b = 2;
+      const expected = 3;
+
+      // Act
+      const result = calc(a, operator, b);
+
+      // Assert
+      expect(result).toBe(expected);
+    });
+
+    it("should return the correct product of two numbers", () => {
+      // Arrange
+      const a = 4;
+      const operator = "*";
+      const b = 6;
+      const expected = 24;
+
+      // Act
+      const result = calc(a, operator, b);
+
+      // Assert
+      expect(result).toBe(expected);
+    });
+
+    it("should return the correct quotient of two numbers", () => {
+      // Arrange
+      const a = 10;
+      const operator = "/";
+      const b = 2;
+      const expected = 5;
+
+      // Act
+      const result = calc(a, operator, b);
+
+      // Assert
+      expect(result).toBe(expected);
+    });
   });
 
-  // Test case: Subtraction
-  it("should return the correct difference of two numbers", () => {
-    expect(calc(5, "-", 2)).toBe(3);
+  describe("Special number handling", () => {
+    it("should handle negative numbers correctly", () => {
+      // Arrange
+      const a = -8;
+      const operator = "+";
+      const b = 5;
+      const expected = -3;
+
+      // Act
+      const result = calc(a, operator, b);
+
+      // Assert
+      expect(result).toBe(expected);
+    });
+
+    it("should handle decimal numbers correctly", () => {
+      // Arrange
+      const a = 3.5;
+      const operator = "*";
+      const b = 2;
+      const expected = 7;
+
+      // Act
+      const result = calc(a, operator, b);
+
+      // Assert
+      expect(result).toBe(expected);
+    });
+
+    it("should return filtered single argument", () => {
+      // Arrange & Act & Assert
+      expect(calc(1)).toBe(1);
+      expect(calc(1001)).toBe(0);
+    });
+
+    it("should return 0 for numbers greater than 1000", () => {
+      // Arrange & Act & Assert
+      expect(calc(1001)).toBe(0);
+      expect(calc(1500, "+", 5)).toBe(5);
+      expect(calc(2000, "+", 2)).toBe(2);
+      expect(calc(500, "+", 600)).toBe(1100);
+    });
   });
 
-  // Test case: Multiplication
-  it("should return the correct product of two numbers", () => {
-    expect(calc(4, "*", 6)).toBe(24);
-  });
+  describe("Multiple operations and order of operations", () => {
+    it("should handle an unknown amount of numbers", () => {
+      // Arrange
+      const expression1 = [1, "+", 2, "+", 3, "-", 9];
+      const expected1 = -3;
+      
+      const expression2 = [10, "*", 2, "*", 3];
+      const expected2 = 60;
 
-  // Test case: Division
-  it("should return the correct quotient of two numbers", () => {
-    expect(calc(10, "/", 2)).toBe(5);
-  });
+      // Act
+      const result1 = calc(...expression1);
+      const result2 = calc(...expression2);
 
-  // Test case: Negative numbers
-  it("should handle negative numbers correctly", () => {
-    expect(calc(-8, "+", 5)).toBe(-3);
-  });
+      // Assert
+      expect(result1).toBe(expected1);
+      expect(result2).toBe(expected2);
+    });
 
-  // Test case: Decimal numbers
-  it("should handle decimal numbers correctly", () => {
-    expect(calc(3.5, "*", 2)).toBe(7);
-  });
+    it("should follow the correct order of operations", () => {
+      // Arrange
+      const expression1 = [2, "+", 3, "*", 4];
+      const expected1 = 14;
+      
+      const expression2 = [5, "+", 10, "*", 2];
+      const expected2 = 25;
+      
+      const expression3 = [2, "*", 3, "+", 4];
+      const expected3 = 10;
 
-  // Test case: Single number
-  it("should return filtered single argument", () => {
-    expect(calc(1)).toBe(1);
-    expect(calc(1001)).toBe(0);
-  });
+      // Act
+      const result1 = calc(...expression1);
+      const result2 = calc(...expression2);
+      const result3 = calc(...expression3);
 
-  // Test case: Numbers > 1000 filtering
-  it("should return 0 for numbers greater than 1000", () => {
-    expect(calc(1001)).toBe(0);
-    expect(calc(1500, "+", 5)).toBe(5); // 0 + 5 = 5
-    expect(calc(2000, "+", 2)).toBe(2); // 0 + 2 = 2
-    expect(calc(500, "+", 600)).toBe(1100); // 500 + 600 = 1100
-  });
-
-  // Test case: Multiple operations
-  it("should handle an unknown amount of numbers", () => {
-    expect(calc(1, "+", 2, "+", 3, "-", 9)).toBe(-3);
-    expect(calc(10, "*", 2, "*", 3)).toBe(60);
-  });
-
-  // Test case: Order of operations
-  it("should follow the correct order of operations", () => {
-    expect(calc(2, "+", 3, "*", 4)).toBe(14); // 2 + (3 * 4) = 14
-    expect(calc(5, "+", 10, "*", 2)).toBe(25); // 5 + (10 * 2) = 25
-    expect(calc(2, "*", 3, "+", 4)).toBe(10); // (2 * 3) + 4 = 10
+      // Assert
+      expect(result1).toBe(expected1);
+      expect(result2).toBe(expected2);
+      expect(result3).toBe(expected3);
+    });
   });
 
   describe("Error handling", () => {
-    // Test case: Division by zero
     it("should throw an error when dividing by zero", () => {
-      expect(() => calc(6, "/", 0)).toThrow("Division by zero");
-      expect(() => calc(10, "/", 0)).toThrow("Division by zero");
+      // Arrange
+      const expression1 = [6, "/", 0];
+      const expression2 = [10, "/", 0];
+      const errorMessage = "Division by zero";
+
+      // Act & Assert
+      expect(() => calc(...expression1)).toThrow(errorMessage);
+      expect(() => calc(...expression2)).toThrow(errorMessage);
     });
 
     it("should throw an error for invalid operator", () => {
-      expect(() => calc(2, "%", 3)).toThrow("Invalid operator");
-      expect(() => calc(2, "x", 3)).toThrow("Invalid operator");
-      expect(() => calc(2, "add", 3)).toThrow("Invalid operator");
-      expect(() => calc(2, "$", 3)).toThrow("Invalid operator");
+      // Arrange
+      const expressions = [
+        [2, "%", 3],
+        [2, "x", 3],
+        [2, "add", 3],
+        [2, "$", 3]
+      ];
+      const errorMessage = "Invalid operator";
+
+      // Act & Assert
+      expressions.forEach(expression => {
+        expect(() => calc(...expression)).toThrow(errorMessage);
+      });
     });
 
     it("should throw an error for non-numeric inputs", () => {
-      expect(() => calc("a", "+", 2)).toThrow("Invalid input type");
-      expect(() => calc(2, "+", "b")).toThrow("Invalid input type");
-      expect(() => calc("m", "*", "y")).toThrow("Invalid input type");
+      // Arrange
+      const expressions = [
+        ["a", "+", 2],
+        [2, "+", "b"],
+        ["m", "*", "y"]
+      ];
+      const errorMessage = "Invalid input type";
+
+      // Act & Assert
+      expressions.forEach(expression => {
+        expect(() => calc(...expression)).toThrow(errorMessage);
+      });
     });
 
     it("should throw error for no arguments", () => {
-      expect(() => calc()).toThrow("No arguments provided");
+      // Arrange
+      const errorMessage = "No arguments provided";
+
+      // Act & Assert
+      expect(() => calc()).toThrow(errorMessage);
     });
 
     it("should throw error for single non-numeric argument", () => {
-      expect(() => calc([])).toThrow("Invalid argument type");
-      expect(() => calc(null)).toThrow("Invalid argument type");
-      expect(() => calc(undefined)).toThrow("Invalid argument type");
-      expect(() => calc("string")).toThrow("Invalid argument type");
+      // Arrange
+      const invalidInputs = [[], null, undefined, "string"];
+      const errorMessage = "Invalid argument type";
+
+      // Act & Assert
+      invalidInputs.forEach(input => {
+        expect(() => calc(input)).toThrow(errorMessage);
+      });
     });
 
     it("should throw error for invalid argument pattern", () => {
-      expect(() => calc(2, 3)).toThrow("Invalid operator");
-      expect(() => calc(2, 3, 4)).toThrow("Invalid operator");
-      expect(() => calc("+", "-")).toThrow("Invalid input type");
+      // Arrange
+      const expressions = [
+        [2, 3],
+        [2, 3, 4],
+        ["+", "-"]
+      ];
+      const errorMessages = ["Invalid operator", "Invalid operator", "Invalid input type"];
+
+      // Act & Assert
+      expressions.forEach((expression, index) => {
+        expect(() => calc(...expression)).toThrow(errorMessages[index]);
+      });
     });
 
     it("should throw error for division by filtered zero", () => {
-      expect(() => calc(10, "/", 1001)).toThrow("Division by zero");
+      // Arrange
+      const expression = [10, "/", 1001];
+      const errorMessage = "Division by zero";
+
+      // Act & Assert
+      expect(() => calc(...expression)).toThrow(errorMessage);
     });
   });
 });
