@@ -22,4 +22,18 @@ describe('Calculator', () => {
     expect(calc(10, '/', 2)).toBe(5);
   });
 
+
+  // Test case: Negative numbers
+  it('should handle negative numbers correctly', () => {
+    expect(calc(-8, '+', 5)).toBe(-3);
+  });
+
+  // Test case: Decimal numbers
+  it('should handle decimal numbers correctly', () => {
+    expect(calc(3.5, '*', 2)).toBe(7);
+  });
+
+
+
+
 });
