@@ -74,6 +74,24 @@ describe("Calculator", () => {
     expect(calc(500, "+", 600)).toBe(1100);
   });
 
-  
+    // Test case: Order of operations
+  it('should follow the correct order of operations', () => {
+    expect(calc(2, '+', 3, '*', 4)).toBe(14);
+    expect(calc(2, '*', 3, '+', 4)).toBe(10);
+  });
+
+  //Test case: handle an unknown amount of numbers
+  it("should handle an unknown amount of numbers", () => {
+    expect(calc(1, "+", 2, "+", 3,"-",9)).toBe(-3);
+    expect(calc(10, "*", 2, "*", 3)).toBe(60);
+  });
+
+  // Test case: Order of operations
+  it('should follow the correct order of operations', () => {
+    expect(calc(2, '+', 3, '*', 4)).toBe(14);
+    expect(calc(5, "+", 10, "*", 2)).toBe(25);
+
+  });
+
 
 });
